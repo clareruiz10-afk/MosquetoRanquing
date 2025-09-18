@@ -1,0 +1,62 @@
+#focs {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 9999;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* centra la taula horitzontalment */
+}
+
+table {
+  width: 90%; /* no ocupa tot el container */
+}
+
+#mosca-btn img {
+  width: 380px !important;
+  transition: transform 0.2s;
+}
+
+/* Aplica blanc a tota la taula */
+table, th, td, #mosca-btn span {
+  color: white !important;
+}
+
+/* Opcional: manté medalles en colors */
+.gold { color: #FFD700; }
+.silver { color: #C0C0C0; }
+.bronze { color: #CD7F32; }
+
+.gold, .silver, .bronze {
+  color: white;
+  font-weight: normal; /* treta la negreta */
+}
+
+.highlight {
+  font-size: 1.3rem;
+  font-weight: normal; /* també sense negreta */
+  color: white;
+}
+
+/* Noms dels que no són al top 3 més grans */
+tbody tr:not(:nth-child(-n+3)) td:nth-child(2) {
+  font-size: 1.4rem; /* augmentem mida dels noms */
+}
+
+h1 {
+  text-align: center;
+  font-size: 2.8rem;
+  font-family: 'Montserrat', sans-serif;
+  color: #ffffff;
+  margin-bottom: 30px;
+  letter-spacing: 2px;
+  text-transform: uppercase; /* 🔥 força majúscules */
+}
+

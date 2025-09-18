@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <!-- Favicon bàsic per navegadors -->
+<link rel="icon" type="image/png" href="icona.png">
+
+<!-- Icona per iOS (Apple) -->
+<link rel="apple-touch-icon" href="icona.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<!-- Manifest per Android / Chrome -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#010D36">
+
+  <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rànquing 2025</title>
+
+  <!-- ✅ Importa Montserrat -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&display=swap" rel="stylesheet">
+
+  <style>
+<link rel="stylesheet" href="style.css">
+<script defer src="script.js"></script>
+
+    h1 {
+      text-align: center;
+      font-size: 2.8rem;
+      font-family: 'Montserrat', sans-serif; /* afegit */
+      color: #ffffff;
+      margin-bottom: 30px;
+      letter-spacing: 2px;
+      text-shadow: 0 0 8px #84C9F2, 0 0 12px #ffff;
+    }
+  </style>
+</head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rànquing 2025</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    background: linear-gradient(135deg, #BDEEFF, #010D36);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* Mosca clicable amb disclaimer */
+  #mosca-btn {
+    position: relative;
+    z-index: 10;
+    cursor: pointer;
+    text-align: center;
+    margin-top: 100px;
+  }
+
+  #mosca-btn img {
+    width: 700px;
+    transition: transform 0.2s;
+    filter: drop-shadow(0 0 10px #84C9F2);
+  }
+
+  #mosca-btn img:hover {
+    transform: scale(1.1);
+  }
+
+  #mosca-btn span {
+    display: block;
+    margin-top: 5px;
+    font-size: 0.8rem;
+    color: #FFD700;
+    text-shadow: 1px 1px 2px #000;
+    opacity: 0;
+    transition: opacity 0.5s;
+  }
+
+  /* Container taula */
+  .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* centra la taula */
+    position: relative;
+    z-index: 1;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+    margin: 50px auto;
+    padding: 30px 20px;
+    border-radius: 25px;
+    box-shadow: 0 0 30px #84C9F2, 0 0 40px #ffff;
+    max-width: 720px;
+    width: 80%;
+    display: none; /* amagat inicialment */
+  }
+
+  h1 {
+    text-align: center;
+    font-size: 2.5rem;
+    color: #2c3e50;
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+  }
+
+  table {
+    width: 90%; /* no ocupa tot el container */
+    border-collapse: collapse;
+    border-radius: 10px;
+    overflow: hidden;
+    font-size: 1.1rem;
+  }
+
+  th {
+    background: rgba(1, 13, 54, 0.5);
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 12px;
+    font-size: 1rem;
+  }
+
+  th, td {
+    padding: 12px;
+    text-align: left;
+  }
+
+  tr:nth-child(even) { background: rgba(245,247,255,0.2); }
+  tr:hover { background: rgba(255, 255, 255, 0.1); transition: background 0.3s; }
+
+  .punt-medalla {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .medalla { font-size: 1.6rem; margin-left: 8px; }
+  .gold { color: #FFD700; }
+  .silver { color: #C0C0C0; }
+  .bronze { color: #CD7F32;}
+  .highlight { font-size: 1.3rem; font-weight: color: #2c3e50; }
+
+  /* Div focs */
+  #focs {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 9999;
+    font-size: 2rem;
+  }
+
+  @media (max-width: 500px) {
+    h1 { font-size: 2rem; }
+    table { width: 95%; font-size: 1rem; }
+    th, td { padding: 10px; }
+    #mosca-btn img { width: 150px; }
+  }
+</style>
+</head>
+<body>
+<div id="mosca-fons"></div>
+
+<!-- Mosca clicable amb disclaimer -->
+<div id="mosca-btn">
+  <img src="https://i.postimg.cc/4y3r9xMr/Chat-GPT-Image-18-de-set-del-2025-11-23-02.png" alt="Mosca">
+  <span id="disclaimer">Fes clic sobre la mosca per veure el Rànquing</span>
+</div>
+
+<!-- Taula ranking -->
+<div class="container">
+  <h1>🏆 El Mosquetó 2026</h1>
+  <table>
+    <thead>
+      <tr>
+        <th>Posició</th>
+        <th>Nom</th>
+        <th>Punts</th>
+      </tr>
+    </thead>
+    <tbody id="ranking"></tbody>
+  </table>
+</div>
+
+<!-- Div focs -->
+<div id="focs"></div>
+
+<script>
+  // 🔥 Focs artificials inicials
+  function focsSimples(repeticions = 6, durada = 1500, interval = 300) {
+    const container = document.getElementById("focs");
+    const emojis = ["🎉","✨","💥","🎊","🔥","🌟"];
+    let compte = 0;
+
+    function dispar() {
+      const total = 25;
+      for (let i = 0; i < total; i++) {
+        const span = document.createElement("span");
+        span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        span.style.position = "absolute";
+        span.style.left = Math.random() * window.innerWidth + "px";
+        span.style.top = Math.random() * window.innerHeight + "px";
+        span.style.opacity = 1;
+        span.style.fontSize = (Math.random()*18 + 18) + "px";
+        span.style.transition = `all ${durada/1000}s ease-out`;
+        container.appendChild(span);
+
+        const deltaX = (Math.random() - 0.5) * 250;
+        const deltaY = (Math.random() - 0.5) * 250;
+        const rotation = (Math.random() - 0.5) * 540;
+
+        setTimeout(() => {
+          span.style.transform = `translate(${deltaX}px, ${deltaY}px) rotate(${rotation}deg)`;
+          span.style.opacity = 0;
+        }, 50);
+
+        setTimeout(() => { container.removeChild(span); }, durada + 200);
+      }
+
+      compte++;
+      if (compte < repeticions) setTimeout(dispar, interval);
+    }
+
+    dispar();
+  }
+
+  focsSimples();
+
+  // Mostrar la taula quan es clica la mosca
+  const moscaBtn = document.getElementById("mosca-btn");
+  const container = document.querySelector(".container");
+
+  moscaBtn.addEventListener("click", () => {
+    moscaBtn.style.display = "none";
+    container.style.display = "flex"; // mantenim flex per centrar la taula
+  });
+
+  // Rànquing
+  const rankingData = [
+    {nom: "Nilfu", punts: 120}, {nom: "Jana", punts: 110}, {nom: "Meri", punts: 95},
+    {nom: "Cris", punts: 88}, {nom: "Marc", punts: 85}, {nom: "Martí", punts: 80},
+    {nom: "Clau", punts: 78}, {nom: "Pau", punts: 76}, {nom: "Uxue", punts: 74},
+    {nom: "Coko", punts: 72}, {nom: "NicoleOficial", punts: 70}, {nom: "x", punts: 0},
+    {nom: "Sasha", punts: 66}, {nom: "Gemma", punts: 64}, {nom: "x", punts: 62},
+    {nom: "x", punts: 60}, {nom: "x", punts: 58}, {nom: "x", punts: 56},
+    {nom: "x", punts: 54}, {nom: "x", punts: 50}
+  ];
+
+  const tbody = document.getElementById("ranking");
+  rankingData.sort((a,b) => b.punts - a.punts);
+  rankingData.forEach((item, index) => {
+    const tr = document.createElement("tr");
+    const pos = index + 1;
+
+    let medalla = "";
+    let classe = "";
+    if (pos === 1) { medalla = "🥇"; classe = "gold"; }
+    else if (pos === 2) { medalla = "🥈"; classe = "silver"; }
+    else if (pos === 3) { medalla = "🥉"; classe = "bronze"; }
+
+    const highlightClass = pos <= 3 ? "highlight" : "";
+
+    tr.innerHTML = `
+      <td class="${highlightClass}">${pos}</td>
+      <td class="${highlightClass}">${item.nom}</td>
+      <td class="punt-medalla ${classe}">
+        <span class="punts ${highlightClass}">${item.punts}</span>
+        <span class="medalla">${medalla}</span>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+</script>
+</body>
+</html>
